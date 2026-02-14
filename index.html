@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martini Nate Alvarez: Simply the Best BFF 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --chocolate: #6B4226;
+            --pastel-pink: #FFC0CB;
+            --cream: #FFF4E1;
+            --mint-green: #C8E6C9;
+            --light-yellow: #FFFACD;
+            --shadow-light: rgba(107, 66, 38, 0.1);
+            --shadow-medium: rgba(107, 66, 38, 0.2);
+            --shadow-heavy: rgba(107, 66, 38, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--cream) 50%, var(--mint-green) 100%);
+            background-attachment: fixed;
+            color: var(--chocolate);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Floating Decorative Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.5;
+            animation: float-up linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(180deg, rgba(139, 69, 19, 0.08) 0%, transparent 100%);
+            animation: milk-pour 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes milk-pour {
+            0%, 100% { 
+                opacity: 0.4; 
+                transform: scaleY(1); 
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scaleY(1.15); 
+            }
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: hero-fade-in 1.2s ease-out;
+        }
+
+        @keyframes hero-fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            color: var(--chocolate);
+            text-shadow: 3px 3px 8px rgba(255, 192, 203, 0.6);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            color: var(--chocolate);
+            font-weight: 600;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+        }
+
+        .scroll-indicator {
+            margin-top: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+            font-size: 2.5rem;
+            color: var(--chocolate);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Section Containers */
+        section {
+            position: relative;
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            z-index: 10;
+        }
+
+        section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            color: var(--chocolate);
+            margin-bottom: 4rem;
+            text-shadow: 2px 2px 6px rgba(255, 192, 203, 0.4);
+            letter-spacing: 1px;
+        }
+
+        /* Personality Cards */
+        .personality-section {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .personality-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            padding: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .personality-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transform: rotate(var(--rotation));
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .personality-card:nth-child(1) { --rotation: -3deg; }
+        .personality-card:nth-child(2) { --rotation: 2deg; }
+        .personality-card:nth-child(3) { --rotation: -2deg; }
+        .personality-card:nth-child(4) { --rotation: 3deg; }
+
+        .personality-card:hover {
+            transform: rotate(0deg) scale(1.08);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+            border-color: var(--pastel-pink);
+        }
+
+        .personality-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: all 0.6s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .personality-card:hover .icon {
+            transform: rotate(360deg) scale(1.3);
+            filter: drop-shadow(0 8px 16px rgba(255, 192, 203, 0.6));
+        }
+
+        .personality-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--chocolate);
+            font-weight: 700;
+        }
+
+        .personality-card p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Reasons Grid */
+        .reasons-section {
+            padding: 5rem 2rem;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 244, 225, 0.95));
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px var(--shadow-light);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 192, 203, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reason-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 35px var(--shadow-medium);
+            border-color: var(--pastel-pink);
+        }
+
+        .reason-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .reason-card p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--chocolate);
+            font-weight: 500;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            padding: 5rem 2rem;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 30px;
+            margin: 2rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .timeline::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .timeline::-webkit-scrollbar-track {
+            background: rgba(255, 192, 203, 0.2);
+            border-radius: 10px;
+        }
+
+        .timeline::-webkit-scrollbar-thumb {
+            background: var(--pastel-pink);
+            border-radius: 10px;
+        }
+
+        .timeline-container {
+            display: flex;
+            gap: 3rem;
+            padding: 2rem 1rem;
+            min-width: min-content;
+        }
+
+        .timeline-item {
+            min-width: 280px;
+            max-width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            padding-top: 3rem;
+            box-shadow: 0 8px 25px var(--shadow-light);
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .timeline-item::before {
+            content: '🌸';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .timeline-item:hover {
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+            border-color: var(--mint-green);
+        }
+
+        .timeline-item h4 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--chocolate);
+        }
+
+        .timeline-item p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 5rem 2rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--cream);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px var(--shadow-light);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(255, 192, 203, 0.3);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 15px 40px var(--shadow-heavy);
+            border-color: var(--pastel-pink);
+            z-index: 10;
+        }
+
+        .gallery-item::before {
+            content: '🌸';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2rem;
+            z-index: 3;
+            opacity: 0;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+            transform: rotate(15deg);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--mint-green));
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-placeholder {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 244, 225, 0.98);
+            padding: 1.2rem;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--chocolate);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 192, 203, 0.5), rgba(200, 230, 201, 0.5));
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="30">🌸</text></svg>') repeat;
+            opacity: 0.1;
+            animation: float-pattern 30s linear infinite;
+        }
+
+        @keyframes float-pattern {
+            from { background-position: 0 0; }
+            to { background-position: 100px 100px; }
+        }
+
+        footer h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--chocolate);
+            margin-bottom: 1.5rem;
+            animation: glow-text 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes glow-text {
+            0%, 100% { 
+                text-shadow: 0 0 15px rgba(255, 192, 203, 0.6),
+                             0 0 30px rgba(255, 192, 203, 0.3); 
+            }
+            50% { 
+                text-shadow: 0 0 25px rgba(255, 192, 203, 0.9),
+                             0 0 50px rgba(255, 192, 203, 0.5); 
+            }
+        }
+
+        footer .hearts {
+            font-size: 2.5rem;
+            animation: pulse-hearts 2s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes pulse-hearts {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--confetti-color);
+            top: -10px;
+            z-index: 9999;
+            animation: confetti-fall 4s linear forwards;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            section h2 {
+                margin-bottom: 2.5rem;
+            }
+
+            .personality-cards,
+            .reasons-grid,
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .timeline-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .timeline-item {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Accessibility */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Smooth Scroll Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Decorative Elements -->
+    <div class="floating-elements" id="floatingElements" aria-hidden="true"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" role="banner">
+        <div class="hero-content">
+            <h1>Martini Nate Alvarez: Simply the Best BFF</h1>
+            <p class="subtitle">Sweet, Playful, and Full of Heart 💕</p>
+        </div>
+        <div class="scroll-indicator" onclick="document.querySelector('.personality-section').scrollIntoView({behavior: 'smooth'})" 
+             role="button" tabindex="0" aria-label="Scroll down to content">
+            ⬇️
+        </div>
+    </section>
+
+    <!-- Personality Snapshot -->
+    <section class="personality-section fade-in-up">
+        <h2>What Makes You Special 🌸</h2>
+        <div class="personality-cards">
+            <div class="personality-card" role="article">
+                <div class="icon" aria-hidden="true">🌸</div>
+                <h3>Sweet & Caring</h3>
+                <p>Your kindness brightens every day and warms every heart</p>
+            </div>
+            <div class="personality-card" role="article">
+                <div class="icon" aria-hidden="true">💖</div>
+                <h3>Loyal & True</h3>
+                <p>A friendship that never wavers, always there when it matters</p>
+            </div>
+            <div class="personality-card" role="article">
+                <div class="icon" aria-hidden="true">🍫</div>
+                <h3>Fun & Playful</h3>
+                <p>Every moment with you is an adventure filled with joy</p>
+            </div>
+            <div class="personality-card" role="article">
+                <div class="icon" aria-hidden="true">✨</div>
+                <h3>Magical Spirit</h3>
+                <p>You make everything sparkle with your unique energy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons We Appreciate You -->
+    <section class="reasons-section fade-in-up">
+        <h2>Reasons We Love You 💕</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">🥛</div>
+                <p>You're as comforting as Chucky chocolate milk on a tough day</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">🌈</div>
+                <p>You bring color and joy to every single moment we share</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">🎉</div>
+                <p>You turn ordinary days into extraordinary celebrations</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">🌟</div>
+                <p>Your positive energy is absolutely contagious</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">💝</div>
+                <p>You always know exactly how to make people smile</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">🦋</div>
+                <p>You help others spread their wings and soar higher</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">☀️</div>
+                <p>You're the sunshine that breaks through cloudy days</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon" aria-hidden="true">🎨</div>
+                <p>You add creativity and beauty to everything you touch</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Friendship Timeline -->
+    <section class="timeline-section fade-in-up">
+        <h2>Our Journey Together 🌸</h2>
+        <div class="timeline" role="region" aria-label="Friendship timeline">
+            <div class="timeline-container">
+                <div class="timeline-item" role="article">
+                    <h4>First Meeting</h4>
+                    <p>The day we became friends and life got so much sweeter 🍫</p>
+                </div>
+                <div class="timeline-item" role="article">
+                    <h4>Inside Jokes</h4>
+                    <p>All those hilarious moments that only we understand 😄</p>
+                </div>
+                <div class="timeline-item" role="article">
+                    <h4>Adventures</h4>
+                    <p>Every spontaneous trip and crazy plan we dreamed up 🚀</p>
+                </div>
+                <div class="timeline-item" role="article">
+                    <h4>Support Squad</h4>
+                    <p>Being there for each other through thick and thin 💪</p>
+                </div>
+                <div class="timeline-item" role="article">
+                    <h4>Forever Friends</h4>
+                    <p>Here's to many more incredible years of friendship 💕</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery of Memories -->
+    <section class="gallery-section fade-in-up">
+        <h2>Moments We Cherish 📸</h2>
+        <div class="gallery" role="list">
+            <div class="gallery-item" role="listitem" tabindex="0">
+                <div class="gallery-placeholder" aria-label="Chucky chocolate milk runs">🥛</div>
+                <div class="gallery-caption">Chucky chocolate milk runs!</div>
+            </div>
+            <div class="gallery-item" role="listitem" tabindex="0">
+                <div class="gallery-placeholder" aria-label="Flower garden adventures">🌸</div>
+                <div class="gallery-caption">Flower garden adventures</div>
+            </div>
+            <div class="gallery-item" role="listitem" tabindex="0">
+                <div class="gallery-placeholder" aria-label="Heart-to-heart talks">💕</div>
+                <div class="gallery-caption">Heart-to-heart talks</div>
+            </div>
+            <div class="gallery-item" role="listitem" tabindex="0">
+                <div class="gallery-placeholder" aria-label="Magical moments together">✨</div>
+                <div class="gallery-caption">Magical moments together</div>
+            </div>
+            <div class="gallery-item" role="listitem" tabindex="0">
+                <div class="gallery-placeholder" aria-label="Celebrations and fun times">🎉</div>
+                <div class="gallery-caption">Celebrations and fun times</div>
+            </div>
+            <div class="gallery-item" role="listitem" tabindex="0">
+                <div class="gallery-placeholder" aria-label="Rainbow days and sunshine">🌈</div>
+                <div class="gallery-caption">Rainbow days and sunshine</div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <h3>You're Loved, Martini Nate 💕</h3>
+        <div class="hearts" aria-hidden="true">💖✨🌸💖✨🌸💖</div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Floating Elements Animation
+        const floatingElements = document.getElementById('floatingElements');
+        const elements = ['🌸', '🥛', '✨', '💖', '🌺', '🦋', '💕', '🍫'];
+        
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            element.textContent = elements[Math.floor(Math.random() * elements.length)];
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = (15 + Math.random() * 15) + 's';
+            element.setAttribute('aria-hidden', 'true');
+            floatingElements.appendChild(element);
+            
+            setTimeout(() => element.remove(), 30000);
+        }
+
+        setInterval(createFloatingElement, 2500);
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFloatingElement, i * 300);
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        document.querySelectorAll('.reason-card').forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.classList.contains('scroll-indicator')) {
+                e.target.click();
+            }
+        });
+    </script>
+</body>
+</html>
